@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE - B</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Formal Editorial Typography: Source Serif 4 & IBM Plex Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border-hairline: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-formal-serif {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    /* Top-Middle Light-Mode Liquid Glass Navigation Dock */
+    .liquid-glass-nav {
+      position: fixed;
+      top: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem;
+      max-width: calc(100vw - 1.5rem);
+      border-radius: 9999px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(243, 244, 246, 0.72) 50%,
+        rgba(255, 255, 255, 0.88) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      box-shadow:
+        0 10px 28px rgba(17, 24, 39, 0.08),
+        0 2px 6px rgba(17, 24, 39, 0.04),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(17, 24, 39, 0.05);
+    }
+
+    /* Individual Liquid Glass Link Buttons */
+    .liquid-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.45rem;
+      min-height: 40px;
+      border-radius: 9999px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: lowercase;
+      text-decoration: none;
+      color: #374151;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(249, 250, 251, 0.4) 100%
+      );
+      border: 1px solid rgba(17, 24, 39, 0.07);
+      box-shadow:
+        0 2px 6px rgba(17, 24, 39, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    /* Specular Liquid Gloss Highlight */
+    .liquid-btn::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 14%;
+      right: 14%;
+      height: 44%;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .liquid-btn:hover {
+      color: #111827;
+      transform: translateY(-1px);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(243, 244, 246, 0.85) 100%
+      );
+      border-color: rgba(17, 24, 39, 0.16);
+      box-shadow:
+        0 6px 16px rgba(17, 24, 39, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .liquid-btn.active {
+      color: #111827;
+      font-weight: 600;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(243, 244, 246, 0.92) 100%
+      );
+      border-color: rgba(17, 24, 39, 0.22);
+      box-shadow:
+        0 4px 14px rgba(17, 24, 39, 0.1),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Fall-Down Accordion Transition */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="pt-24 sm:pt-28 pb-16 px-4 sm:px-6 flex flex-col items-center bg-white text-gray-900">
+
+  <!-- Top-Middle Liquid Glass Navigation Bar -->
+  <nav class="liquid-glass-nav" aria-label="Primary Navigation">
+    <a href="#notices" id="btn-notices" class="liquid-btn active" onclick="switchSection(event, 'notices')">notices</a>
+    <a href="#material" id="btn-material" class="liquid-btn" onclick="switchSection(event, 'material')">material</a>
+  </nav>
+
+  <!-- Formal Header -->
+  <header class="w-full max-w-2xl text-center mb-8 sm:mb-10">
+    <h1 class="font-formal-serif text-3xl sm:text-5xl font-bold tracking-tight text-gray-900">
+      CSE - B
+    </h1>
+    <p class="text-xs sm:text-sm text-gray-500 mt-2 tracking-wide">
+      Department of Computer Science &amp; Engineering • Section B
+    </p>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-2xl">
+
+    <!-- NOTICES SECTION (Minimal: Notice Text, Roll Number, Name, Date & Time) -->
+    <section id="notices" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+        <h2 class="font-formal-serif text-xl sm:text-2xl font-semibold text-gray-900">Past Notices</h2>
+        <button
+          type="button"
+          onclick="openNoticeModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-900 text-white hover:bg-gray-800 active:scale-[0.99] transition shadow-sm"
+        >
+          <span>+ Add Notice</span>
+        </button>
+      </div>
+
+      <!-- Minimal Notices List -->
+      <div id="notices-list" class="divide-y divide-gray-200 border border-gray-200 rounded-2xl bg-white overflow-hidden">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- MATERIAL SECTION (6 Subjects with Fall-Down Menus & Auto GitHub PDF Sync) -->
+    <section id="material" class="space-y-4 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
+        <div>
+          <h2 class="font-formal-serif text-xl sm:text-2xl font-semibold text-gray-900">Course Material</h2>
+          <p id="github-status-text" class="text-xs text-gray-500 mt-0.5">
+            Select a subject below to view or download PDFs.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="refreshAllGitHubFolders(true)"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
+            title="Sync PDFs from GitHub folders"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Sync GitHub</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openRepoConfigModal()"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
+          >
+            <span>Repo Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Subjects Fall-Down Accordion List: Java, IE, BEEE, DBMS, COA, DM -->
+      <div id="subjects-accordion" class="space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- GitHub Repository Folder Structure Guide -->
+      <div class="mt-6 p-4 rounded-2xl border border-gray-200 bg-gray-50/70 text-xs text-gray-600 space-y-1.5">
+        <div class="font-semibold text-gray-900">Automatic GitHub PDF Sync</div>
+        <p>
+          Create folders named <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">Java</code>,
+          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">IE</code>,
+          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">BEEE</code>,
+          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">DBMS</code>,
+          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">COA</code>, and
+          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">DM</code>
+          in your GitHub repository. Any <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">.pdf</code> you upload into a subject folder automatically appears inside its dropdown with the exact PDF filename.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD NOTICE MODAL (Minimal: Roll Number, Name, Notice) -->
+  <div id="notice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <h3 class="font-formal-serif text-lg font-semibold text-gray-900">Post Class Notice</h3>
+        <button type="button" onclick="closeNoticeModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="notice-form" onsubmit="submitNotice(event)" class="space-y-3.5">
+        <div>
+          <label for="input-roll" class="block text-xs font-medium text-gray-700 mb-1">Roll Number</label>
+          <input
+            id="input-roll"
+            type="text"
+            required
+            placeholder="e.g., 25B81A0572"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900 uppercase"
+          />
+        </div>
+
+        <div>
+          <label for="input-name" class="block text-xs font-medium text-gray-700 mb-1">Name</label>
+          <input
+            id="input-name"
+            type="text"
+            required
+            placeholder="Your full name"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          />
+        </div>
+
+        <div>
+          <label for="input-text" class="block text-xs font-medium text-gray-700 mb-1">Notice</label>
+          <textarea
+            id="input-text"
+            rows="3"
+            required
+            placeholder="Write the notice details..."
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          ></textarea>
+        </div>
+
+        <p id="notice-error" class="text-xs text-red-600 hidden"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeNoticeModal()"
+            class="px-4 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800"
+          >
+            Publish Notice
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GITHUB REPO SETTINGS MODAL -->
+  <div id="repo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <h3 class="font-formal-serif text-lg font-semibold text-gray-900">GitHub Repository Settings</h3>
+        <button type="button" onclick="closeRepoConfigModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-gray-600 leading-relaxed">
+        On GitHub Pages (<code class="text-gray-800">username.github.io/repo</code>), this is detected automatically. You can also enter your GitHub username and repository name below to test locally or on a custom domain.
+      </p>
+
+      <form onsubmit="saveRepoConfig(event)" class="space-y-3.5">
+        <div>
+          <label for="repo-owner" class="block text-xs font-medium text-gray-700 mb-1">GitHub Username / Owner</label>
+          <input
+            id="repo-owner"
+            type="text"
+            placeholder="e.g., tbhargavreddy07"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          />
+        </div>
+
+        <div>
+          <label for="repo-name" class="block text-xs font-medium text-gray-700 mb-1">Repository Name</label>
+          <input
+            id="repo-name"
+            type="text"
+            placeholder="e.g., cseb-portal"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          />
+        </div>
+
+        <div>
+          <label for="repo-branch" class="block text-xs font-medium text-gray-700 mb-1">Branch</label>
+          <input
+            id="repo-branch"
+            type="text"
+            value="main"
+            placeholder="main"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeRepoConfigModal()"
+            class="px-4 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800"
+          >
+            Save &amp; Sync
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EMBEDDED PDF VIEWER MODAL -->
+  <div id="pdf-viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-6">
+    <div class="w-full max-w-4xl h-[86vh] rounded-2xl bg-white border border-gray-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-gray-200 bg-gray-50">
+        <div class="min-w-0 pr-3">
+          <h3 id="pdf-modal-title" class="font-semibold text-sm sm:text-base text-gray-900 truncate">Document.pdf</h3>
+          <p id="pdf-modal-subtitle" class="text-xs text-gray-500">CSE - B Material</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="pdf-modal-download"
+            href="#"
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
+          >
+            Download PDF
+          </a>
+          <button
+            type="button"
+            onclick="closePdfViewer()"
+            class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition"
+            aria-label="Close PDF viewer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <iframe id="pdf-modal-frame" src="" class="w-full flex-1 bg-gray-100 border-0" title="PDF Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT 6 SUBJECTS & STATE MANAGEMENT
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'Java', label: 'Java', folder: 'Java' },
+      { id: 'IE',   label: 'IE',   folder: 'IE' },
+      { id: 'BEEE', label: 'BEEE', folder: 'BEEE' },
+      { id: 'DBMS', label: 'DBMS', folder: 'DBMS' },
+      { id: 'COA',  label: 'COA',  folder: 'COA' },
+      { id: 'DM',   label: 'DM',   folder: 'DM' }
+    ];
+
+    const STORAGE_KEYS = {
+      NOTICES: 'cseb_minimal_notices_v2',
+      REPO: 'cseb_github_repo_config_v1'
+    };
+
+    const DEFAULT_NOTICES = [
+      {
+        text: 'DBMS & Java Mid-1 syllabus covers Units 1 and 2. Please verify your hall ticket roll numbers before Monday.',
+        roll: '25B81A0565',
+        name: 'Bhargav Reddy',
+        dateTime: '12 Dec 2026, 09:30 AM'
+      },
+      {
+        text: 'BEEE and COA lab observation records must be signed before the weekly lab session.',
+        roll: '25B81A0578',
+        name: 'Ananya Sharma',
+        dateTime: '11 Dec 2026, 04:15 PM'
+      },
+      {
+        text: 'DM tutorial sheet 2 solutions have been uploaded to the DM folder.',
+        roll: '25B81A0584',
+        name: 'Karthik Varma',
+        dateTime: '10 Dec 2026, 11:05 AM'
+      }
+    ];
+
+    // State holding open accordion IDs, GitHub-fetched PDFs, and IndexedDB local PDFs
+    const openAccordions = new Set(['Java']);
+    const githubPdfsBySubject = {};
+    const localPdfsBySubject = {};
+    let activeBlobUrl = null;
+
+    SUBJECTS.forEach(sub => {
+      githubPdfsBySubject[sub.id] = [];
+      localPdfsBySubject[sub.id] = [];
+    });
+
+    // =========================================================================
+    // 2. NAVIGATION (HASH-BASED FOR GITHUB PAGES)
+    // =========================================================================
+    function switchSection(event, sectionId) {
+      if (event) event.preventDefault();
+
+      document.getElementById('btn-notices').classList.toggle('active', sectionId === 'notices');
+      document.getElementById('btn-material').classList.toggle('active', sectionId === 'material');
+
+      document.getElementById('notices').classList.toggle('hidden', sectionId !== 'notices');
+      document.getElementById('material').classList.toggle('hidden', sectionId !== 'material');
+
+      if (window.location.hash !== '#' + sectionId) {
+        history.replaceState(null, '', '#' + sectionId);
+      }
+    }
+
+    // =========================================================================
+    // 3. MINIMAL NOTICES (Roll Number, Name, Date & Time)
+    // =========================================================================
+    function getNotices() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.NOTICES);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(DEFAULT_NOTICES));
+          return DEFAULT_NOTICES;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return DEFAULT_NOTICES;
+      }
+    }
+
+    function formatCurrentDateTime() {
+      const now = new Date();
+      const datePart = now.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      const timePart = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+      return `${datePart}, ${timePart}`;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderNotices() {
+      const container = document.getElementById('notices-list');
+      const notices = getNotices();
+
+      if (!notices.length) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-gray-500">No notices posted yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = notices.map(item => `
+        <article class="p-4 sm:p-5 hover:bg-gray-50/70 transition">
+          <p class="text-sm sm:text-base text-gray-900 leading-relaxed">${escapeHtml(item.text)}</p>
+          <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+            <span class="font-medium text-gray-800">${escapeHtml(item.roll)}</span>
+            <span>•</span>
+            <span>${escapeHtml(item.name)}</span>
+            <span>•</span>
+            <span>${escapeHtml(item.dateTime)}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openNoticeModal() {
+      document.getElementById('notice-error').classList.add('hidden');
+      const modal = document.getElementById('notice-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('input-roll').focus();
+    }
+
+    function closeNoticeModal() {
+      const modal = document.getElementById('notice-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('notice-form').reset();
+    }
+
+    function submitNotice(event) {
+      event.preventDefault();
+      const roll = document.getElementById('input-roll').value.trim().toUpperCase();
+      const name = document.getElementById('input-name').value.trim();
+      const text = document.getElementById('input-text').value.trim();
+      const errEl = document.getElementById('notice-error');
+
+      if (!roll || !name || !text) {
+        errEl.textContent = 'Please fill in Roll Number, Name, and Notice.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const notices = getNotices();
+      notices.unshift({
+        text,
+        roll,
+        name,
+        dateTime: formatCurrentDateTime()
+      });
+
+      localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(notices));
+      renderNotices();
+      closeNoticeModal();
+    }
+
+    // =========================================================================
+    // 4. INDEXEDDB LOCAL PDF STORAGE (FOR INSTANT BROWSER UPLOADS / OFFLINE)
+    // =========================================================================
+    const DB_NAME = 'CSEB_Subject_PDFs_DB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'pdfs';
+
+    function openPdfDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            store.createIndex('subject', 'subject', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAllLocalPdfs() {
+      try {
+        const db = await openPdfDb();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            SUBJECTS.forEach(s => { localPdfsBySubject[s.id] = []; });
+            (req.result || []).forEach(record => {
+              if (localPdfsBySubject[record.subject]) {
+                localPdfsBySubject[record.subject].push(record);
+              }
+            });
+            resolve();
+          };
+          req.onerror = () => resolve();
+        });
+      } catch (e) {
+        console.warn('IndexedDB unavailable:', e);
+      }
+    }
+
+    async function handleLocalPdfUpload(event, subjectId) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      try {
+        const db = await openPdfDb();
+        for (const file of files) {
+          if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            continue;
+          }
+          const arrayBuffer = await file.arrayBuffer();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            store.add({
+              subject: subjectId,
+              name: file.name,
+              size: file.size,
+              data: arrayBuffer,
+              uploadedAt: formatCurrentDateTime()
+            });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+        await loadAllLocalPdfs();
+        openAccordions.add(subjectId);
+        renderSubjectsAccordion();
+      } catch (err) {
+        console.error('Failed to store PDF locally:', err);
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function deleteLocalPdf(id, subjectId) {
+      try {
+        const db = await openPdfDb();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+        });
+        await loadAllLocalPdfs();
+        renderSubjectsAccordion();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // =========================================================================
+    // 5. AUTOMATIC GITHUB REPOSITORY FOLDER DETECTION & PDF FETCHING
+    // =========================================================================
+    function getRepoConfig() {
+      // 1. Check saved manual config first
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.REPO) || 'null');
+        if (saved && saved.owner && saved.repo) {
+          return {
+            owner: saved.owner.trim(),
+            repo: saved.repo.trim(),
+            branch: (saved.branch || 'main').trim()
+          };
+        }
+      } catch (e) {}
+
+      // 2. Auto-detect from GitHub Pages URL: https://<owner>.github.io/<repo>/
+      const host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+        return { owner, repo, branch: 'main' };
+      }
+
+      return { owner: '', repo: '', branch: 'main' };
+    }
+
+    function openRepoConfigModal() {
+      const cfg = getRepoConfig();
+      document.getElementById('repo-owner').value = cfg.owner;
+      document.getElementById('repo-name').value = cfg.repo;
+      document.getElementById('repo-branch').value = cfg.branch || 'main';
+
+      const modal = document.getElementById('repo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRepoConfigModal() {
+      const modal = document.getElementById('repo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveRepoConfig(event) {
+      event.preventDefault();
+      const owner = document.getElementById('repo-owner').value.trim();
+      const repo = document.getElementById('repo-name').value.trim();
+      const branch = document.getElementById('repo-branch').value.trim() || 'main';
+
+      localStorage.setItem(STORAGE_KEYS.REPO, JSON.stringify({ owner, repo, branch }));
+      closeRepoConfigModal();
+      refreshAllGitHubFolders(true);
+    }
+
+    async function refreshAllGitHubFolders(forceNotify = false) {
+      const cfg = getRepoConfig();
+      const statusEl = document.getElementById('github-status-text');
+
+      if (!cfg.owner || !cfg.repo) {
+        statusEl.textContent = 'Deploy to GitHub Pages or click "Repo Settings" to link your GitHub folders.';
+        renderSubjectsAccordion();
+        return;
+      }
+
+      statusEl.textContent = `Syncing folders from github.com/${cfg.owner}/${cfg.repo}...`;
+
+      let totalFound = 0;
+      let anyError = false;
+
+      await Promise.all(
+        SUBJECTS.map(async (sub) => {
+          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(sub.folder)}?ref=${encodeURIComponent(cfg.branch)}`;
+          try {
+            const response = await fetch(apiUrl, {
+              headers: { 'Accept': 'application/vnd.github.v3+json' }
+            });
+
+            if (response.status === 404) {
+              // Folder not created in GitHub repo yet
+              githubPdfsBySubject[sub.id] = [];
+              return;
+            }
+
+            if (!response.ok) {
+              anyError = true;
+              return;
+            }
+
+            const items = await response.json();
+            if (Array.isArray(items)) {
+              const pdfFiles = items
+                .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.pdf'))
+                .map(item => ({
+                  name: item.name,
+                  size: item.size || 0,
+                  downloadUrl: item.download_url,
+                  htmlUrl: item.html_url
+                }));
+              githubPdfsBySubject[sub.id] = pdfFiles;
+              totalFound += pdfFiles.length;
+            }
+          } catch (err) {
+            anyError = true;
+          }
+        })
+      );
+
+      if (anyError && totalFound === 0) {
+        statusEl.textContent = `Connected to ${cfg.owner}/${cfg.repo} (Ensure repo is public & folders exist).`;
+      } else {
+        statusEl.textContent = `Connected to ${cfg.owner}/${cfg.repo} • ${totalFound} PDF${totalFound === 1 ? '' : 's'} synced`;
+      }
+
+      renderSubjectsAccordion();
+    }
+
+    // =========================================================================
+    // 6. FALL-DOWN ACCORDION RENDERING & PDF PREVIEW
+    // =========================================================================
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function toggleAccordion(subjectId) {
+      if (openAccordions.has(subjectId)) {
+        openAccordions.delete(subjectId);
+      } else {
+        openAccordions.add(subjectId);
+      }
+      renderSubjectsAccordion();
+    }
+
+    function renderSubjectsAccordion() {
+      const container = document.getElementById('subjects-accordion');
+
+      container.innerHTML = SUBJECTS.map(sub => {
+        const isOpen = openAccordions.has(sub.id);
+        const ghFiles = githubPdfsBySubject[sub.id] || [];
+        const localFiles = localPdfsBySubject[sub.id] || [];
+        const totalCount = ghFiles.length + localFiles.length;
+
+        const fileRowsHtml = totalCount === 0
+          ? `
+            <div class="px-4 py-5 text-center text-xs sm:text-sm text-gray-500">
+              No PDFs uploaded in <code class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">${escapeHtml(sub.folder)}/</code> yet.
+            </div>
+          `
+          : `
+            <div class="divide-y divide-gray-100">
+              ${ghFiles.map(file => `
+                <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-gray-50 transition">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-700 border border-red-100 text-[10px] font-bold shrink-0">
+                      PDF
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-gray-900 truncate" title="${escapeHtml(file.name)}">
+                        ${escapeHtml(file.name)}
+                      </p>
+                      <p class="text-[11px] text-gray-500">
+                        GitHub Folder • ${formatFileSize(file.size)}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onclick='openRemotePdf(${JSON.stringify(file.name)}, ${JSON.stringify(file.downloadUrl)}, ${JSON.stringify(sub.label)})'
+                      class="px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-800 hover:bg-gray-100 transition"
+                    >
+                      Open
+                    </button>
+                    <a
+                      href="${escapeHtml(file.downloadUrl)}"
+                      download="${escapeHtml(file.name)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
+                    >
+                      Download
+                    </a>
+                  </div>
+                </div>
+              `).join('')}
+
+              ${localFiles.map(file => `
+                <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-gray-50 transition">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 text-gray-800 border border-gray-200 text-[10px] font-bold shrink-0">
+                      PDF
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-gray-900 truncate" title="${escapeHtml(file.name)}">
+                        ${escapeHtml(file.name)}
+                      </p>
+                      <p class="text-[11px] text-gray-500">
+                        Local Upload • ${formatFileSize(file.size)}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="openLocalPdf(${file.id})"
+                      class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
+                    >
+                      Open
+                    </button>
+                    <button
+                      type="button"
+                      onclick="deleteLocalPdf(${file.id}, '${sub.id}')"
+                      class="p-1.5 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 transition"
+                      title="Remove local PDF"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+
+        return `
+          <div class="accordion-item ${isOpen ? 'open' : ''} rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-2xs transition">
+            <!-- Subject Fall-Down Trigger Header -->
+            <button
+              type="button"
+              onclick="toggleAccordion('${sub.id}')"
+              aria-expanded="${isOpen}"
+              class="w-full flex items-center justify-between px-4 sm:px-5 py-4 text-left hover:bg-gray-50/80 transition focus:outline-none"
+            >
+              <div class="flex items-center gap-3">
+                <span class="font-formal-serif text-lg sm:text-xl font-semibold text-gray-900">${escapeHtml(sub.label)}</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200">
+                  ${totalCount} ${totalCount === 1 ? 'PDF' : 'PDFs'}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-xs text-gray-400">/${escapeHtml(sub.folder)}</span>
+                <svg class="accordion-chevron w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Collapsible Fall-Down Drawer -->
+            <div class="accordion-body border-t ${isOpen ? 'border-gray-200' : 'border-transparent'}">
+              <div class="accordion-inner">
+                ${fileRowsHtml}
+
+                <!-- Subtle Upload PDF Bar inside Subject Dropdown -->
+                <div class="px-4 py-2.5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between">
+                  <span class="text-[11px] text-gray-500">Folder: <strong>${escapeHtml(sub.folder)}/</strong></span>
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 cursor-pointer transition">
+                    <span>+ Add PDF</span>
+                    <input
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      multiple
+                      class="hidden"
+                      onchange="handleLocalPdfUpload(event, '${sub.id}')"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRemotePdf(fileName, downloadUrl, subjectLabel) {
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+
+      // Use Google Docs viewer fallback for cross-origin raw GitHub PDF rendering inside iframe
+      const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(downloadUrl)}&embedded=true`;
+
+      document.getElementById('pdf-modal-title').textContent = fileName;
+      document.getElementById('pdf-modal-subtitle').textContent = `${subjectLabel} • GitHub Repository PDF`;
+      const dlBtn = document.getElementById('pdf-modal-download');
+      dlBtn.href = downloadUrl;
+      dlBtn.setAttribute('download', fileName);
+
+      document.getElementById('pdf-modal-frame').src = viewerUrl;
+      const modal = document.getElementById('pdf-viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    async function openLocalPdf(id) {
+      try {
+        const db = await openPdfDb();
+        const record = await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(id);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+
+        if (!record) return;
+
+        if (activeBlobUrl) {
+          URL.revokeObjectURL(activeBlobUrl);
+        }
+
+        const blob = new Blob([record.data], { type: 'application/pdf' });
+        activeBlobUrl = URL.createObjectURL(blob);
+
+        document.getElementById('pdf-modal-title').textContent = record.name;
+        document.getElementById('pdf-modal-subtitle').textContent = `${record.subject} • Local PDF`;
+        const dlBtn = document.getElementById('pdf-modal-download');
+        dlBtn.href = activeBlobUrl;
+        dlBtn.setAttribute('download', record.name);
+
+        document.getElementById('pdf-modal-frame').src = activeBlobUrl;
+        const modal = document.getElementById('pdf-viewer-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function closePdfViewer() {
+      const modal = document.getElementById('pdf-viewer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('pdf-modal-frame').src = '';
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderNotices();
+      await loadAllLocalPdfs();
+      renderSubjectsAccordion();
+      refreshAllGitHubFolders(false);
+
+      // Respect URL hash on direct load (#material or #notices)
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash === 'material' || initialHash === 'notices') {
+        switchSection(null, initialHash);
+      }
+    });
+  </script>
+</body>
+</html>
