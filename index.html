@@ -4,13 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSE - B</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Formal Editorial Typography: Source Serif 4 & IBM Plex Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --bg-canvas: #ffffff;
@@ -18,11 +15,7 @@
       --text-secondary: #4b5563;
       --border-hairline: #e5e7eb;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -32,12 +25,7 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
-    .font-formal-serif {
-      font-family: 'Source Serif 4', Georgia, serif;
-    }
-
-    /* Top-Middle Light-Mode Liquid Glass Navigation Dock */
+    .font-formal-serif { font-family: 'Source Serif 4', Georgia, serif; }
     .liquid-glass-nav {
       position: fixed;
       top: 1.15rem;
@@ -50,23 +38,12 @@
       padding: 0.38rem;
       max-width: calc(100vw - 1.5rem);
       border-radius: 9999px;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.85) 0%,
-        rgba(243, 244, 246, 0.72) 50%,
-        rgba(255, 255, 255, 0.88) 100%
-      );
+      background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(243,244,246,0.72) 50%, rgba(255,255,255,0.88) 100%);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(17, 24, 39, 0.1);
-      box-shadow:
-        0 10px 28px rgba(17, 24, 39, 0.08),
-        0 2px 6px rgba(17, 24, 39, 0.04),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-        inset 0 -1px 1px rgba(17, 24, 39, 0.05);
+      border: 1px solid rgba(17,24,39,0.1);
+      box-shadow: 0 10px 28px rgba(17,24,39,0.08), 0 2px 6px rgba(17,24,39,0.04), inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(17,24,39,0.05);
     }
-
-    /* Individual Liquid Glass Link Buttons */
     .liquid-btn {
       position: relative;
       display: inline-flex;
@@ -82,21 +59,13 @@
       text-transform: lowercase;
       text-decoration: none;
       color: #374151;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.75) 0%,
-        rgba(249, 250, 251, 0.4) 100%
-      );
-      border: 1px solid rgba(17, 24, 39, 0.07);
-      box-shadow:
-        0 2px 6px rgba(17, 24, 39, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, rgba(255,255,255,0.75) 0%, rgba(249,250,251,0.4) 100%);
+      border: 1px solid rgba(17,24,39,0.07);
+      box-shadow: 0 2px 6px rgba(17,24,39,0.04), inset 0 1px 0 rgba(255,255,255,0.95);
       transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
       cursor: pointer;
     }
-
-    /* Specular Liquid Gloss Highlight */
     .liquid-btn::before {
       content: "";
       position: absolute;
@@ -105,370 +74,124 @@
       right: 14%;
       height: 44%;
       border-radius: 9999px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(255, 255, 255, 0.0) 100%
-      );
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%);
       pointer-events: none;
     }
-
     .liquid-btn:hover {
       color: #111827;
       transform: translateY(-1px);
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.98) 0%,
-        rgba(243, 244, 246, 0.85) 100%
-      );
-      border-color: rgba(17, 24, 39, 0.16);
-      box-shadow:
-        0 6px 16px rgba(17, 24, 39, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(243,244,246,0.85) 100%);
+      border-color: rgba(17,24,39,0.16);
+      box-shadow: 0 6px 16px rgba(17,24,39,0.08), inset 0 1px 0 rgba(255,255,255,1);
     }
-
     .liquid-btn.active {
       color: #111827;
       font-weight: 600;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 1) 0%,
-        rgba(243, 244, 246, 0.92) 100%
-      );
-      border-color: rgba(17, 24, 39, 0.22);
-      box-shadow:
-        0 4px 14px rgba(17, 24, 39, 0.1),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(243,244,246,0.92) 100%);
+      border-color: rgba(17,24,39,0.22);
+      box-shadow: 0 4px 14px rgba(17,24,39,0.1), inset 0 1.5px 0 rgba(255,255,255,1);
     }
-
-    /* Fall-Down Accordion Transition */
-    .accordion-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .accordion-item.open .accordion-body {
-      grid-template-rows: 1fr;
-    }
-
-    .accordion-inner {
-      overflow: hidden;
-    }
-
-    .accordion-chevron {
-      transition: transform 0.25s ease;
-    }
-
-    .accordion-item.open .accordion-chevron {
-      transform: rotate(180deg);
-    }
+    .accordion-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-item.open .accordion-body { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+    .accordion-chevron { transition: transform 0.25s ease; }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
   </style>
 </head>
 <body class="pt-24 sm:pt-28 pb-16 px-4 sm:px-6 flex flex-col items-center bg-white text-gray-900">
-
-  <!-- Top-Middle Liquid Glass Navigation Bar -->
   <nav class="liquid-glass-nav" aria-label="Primary Navigation">
     <a href="#notices" id="btn-notices" class="liquid-btn active" onclick="switchSection(event, 'notices')">notices</a>
     <a href="#material" id="btn-material" class="liquid-btn" onclick="switchSection(event, 'material')">material</a>
   </nav>
 
-  <!-- Formal Header -->
   <header class="w-full max-w-2xl text-center mb-8 sm:mb-10">
-    <h1 class="font-formal-serif text-3xl sm:text-5xl font-bold tracking-tight text-gray-900">
-      CSE - B
-    </h1>
-    <p class="text-xs sm:text-sm text-gray-500 mt-2 tracking-wide">
-      Department of Computer Science &amp; Engineering • Section B
-    </p>
+    <h1 class="font-formal-serif text-3xl sm:text-5xl font-bold tracking-tight text-gray-900">CSE - B</h1>
+    <p class="text-xs sm:text-sm text-gray-500 mt-2 tracking-wide">Department of Computer Science &amp; Engineering • Section B</p>
   </header>
 
-  <!-- Main Content Container -->
   <main class="w-full max-w-2xl">
-
-    <!-- NOTICES SECTION (Minimal: Notice Text, Roll Number, Name, Date & Time) -->
     <section id="notices" class="space-y-4">
       <div class="flex items-center justify-between border-b border-gray-200 pb-3">
         <h2 class="font-formal-serif text-xl sm:text-2xl font-semibold text-gray-900">Past Notices</h2>
-        <button
-          type="button"
-          onclick="openNoticeModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-900 text-white hover:bg-gray-800 active:scale-[0.99] transition shadow-sm"
-        >
+        <button type="button" onclick="openNoticeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-900 text-white hover:bg-gray-800 active:scale-[0.99] transition shadow-sm">
           <span>+ Add Notice</span>
         </button>
       </div>
-
-      <!-- Minimal Notices List -->
-      <div id="notices-list" class="divide-y divide-gray-200 border border-gray-200 rounded-2xl bg-white overflow-hidden">
-        <!-- Populated dynamically via JS -->
-      </div>
+      <div id="notices-list" class="divide-y divide-gray-200 border border-gray-200 rounded-2xl bg-white overflow-hidden"></div>
     </section>
 
-    <!-- MATERIAL SECTION (6 Subjects with Fall-Down Menus & Auto GitHub PDF Sync) -->
     <section id="material" class="space-y-4 hidden">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
         <div>
           <h2 class="font-formal-serif text-xl sm:text-2xl font-semibold text-gray-900">Course Material</h2>
-          <p id="github-status-text" class="text-xs text-gray-500 mt-0.5">
-            Select a subject below to view or download PDFs.
-          </p>
+          <p id="github-status-text" class="text-xs text-gray-500 mt-0.5">Loading course materials...</p>
         </div>
-
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="refreshAllGitHubFolders(true)"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
-            title="Sync PDFs from GitHub folders"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-            </svg>
-            <span>Sync GitHub</span>
+          <button type="button" onclick="refreshAllMaterials(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition">
+            <span>Refresh</span>
           </button>
-
-          <button
-            type="button"
-            onclick="openRepoConfigModal()"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
-          >
-            <span>Repo Settings</span>
+          <button type="button" onclick="openRepoConfigModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition">
+            <span>Upload Token</span>
           </button>
         </div>
       </div>
 
-      <!-- 6 Subjects Fall-Down Accordion List: Java, IE, BEEE, DBMS, COA, DM -->
-      <div id="subjects-accordion" class="space-y-3">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- GitHub Repository Folder Structure Guide -->
-      <div class="mt-6 p-4 rounded-2xl border border-gray-200 bg-gray-50/70 text-xs text-gray-600 space-y-1.5">
-        <div class="font-semibold text-gray-900">Automatic GitHub PDF Sync</div>
-        <p>
-          Create folders named <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">Java</code>,
-          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">IE</code>,
-          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">BEEE</code>,
-          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">DBMS</code>,
-          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">COA</code>, and
-          <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">DM</code>
-          in your GitHub repository. Any <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">.pdf</code> uploaded into a subject folder (via GitHub or the <strong>+ Add PDF</strong> button) appears inside its dropdown with the exact PDF filename.
-        </p>
-      </div>
+      <div id="subjects-accordion" class="space-y-3"></div>
     </section>
-
   </main>
 
-  <!-- ADD NOTICE MODAL (Minimal: Roll Number, Name, Notice) -->
+  <!-- ADD NOTICE MODAL -->
   <div id="notice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
     <div class="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-xl p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-gray-100 pb-3">
         <h3 class="font-formal-serif text-lg font-semibold text-gray-900">Post Class Notice</h3>
-        <button type="button" onclick="closeNoticeModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+        <button type="button" onclick="closeNoticeModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">✕</button>
       </div>
-
       <form id="notice-form" onsubmit="submitNotice(event)" class="space-y-3.5">
         <div>
-          <label for="input-roll" class="block text-xs font-medium text-gray-700 mb-1">Roll Number</label>
-          <input
-            id="input-roll"
-            type="text"
-            required
-            placeholder="e.g., 25B81A0572"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900 uppercase"
-          />
+          <label class="block text-xs font-medium text-gray-700 mb-1">Roll Number</label>
+          <input id="input-roll" type="text" required placeholder="e.g., 25B81A0572" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900 uppercase" />
         </div>
-
         <div>
-          <label for="input-name" class="block text-xs font-medium text-gray-700 mb-1">Name</label>
-          <input
-            id="input-name"
-            type="text"
-            required
-            placeholder="Your full name"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          />
+          <label class="block text-xs font-medium text-gray-700 mb-1">Name</label>
+          <input id="input-name" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900" />
         </div>
-
         <div>
-          <label for="input-text" class="block text-xs font-medium text-gray-700 mb-1">Notice</label>
-          <textarea
-            id="input-text"
-            rows="3"
-            required
-            placeholder="Write the notice details..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          ></textarea>
+          <label class="block text-xs font-medium text-gray-700 mb-1">Notice</label>
+          <textarea id="input-text" rows="3" required placeholder="Write the notice details..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"></textarea>
         </div>
-
-        <p id="notice-error" class="text-xs text-red-600 hidden"></p>
-
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onclick="closeNoticeModal()"
-            class="px-4 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="px-5 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800"
-          >
-            Publish Notice
-          </button>
+          <button type="button" onclick="closeNoticeModal()" class="px-4 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800">Publish Notice</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- GITHUB REPO SETTINGS MODAL -->
+  <!-- UPLOAD TOKEN MODAL -->
   <div id="repo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
     <div class="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-xl p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <h3 class="font-formal-serif text-lg font-semibold text-gray-900">GitHub Repository Settings</h3>
-        <button type="button" onclick="closeRepoConfigModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+        <h3 class="font-formal-serif text-lg font-semibold text-gray-900">GitHub Live Upload Settings</h3>
+        <button type="button" onclick="closeRepoConfigModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">✕</button>
       </div>
-
       <p class="text-xs text-gray-600 leading-relaxed">
-        Viewing and downloading PDFs works automatically for all students via <code class="text-gray-800">manifest.json</code> with zero token required. To upload PDFs directly to GitHub using <strong>+ Add PDF</strong>, paste a Fine-Grained Personal Access Token with <strong>Contents: Read &amp; write</strong> access to this repo.
+        Paste a Fine-Grained GitHub Token with <strong>Contents: Read and write</strong> access for <code>cseb-portal</code> so clicking <strong>+ Add PDF</strong> uploads files directly to GitHub for everyone.
       </p>
-
       <form onsubmit="saveRepoConfig(event)" class="space-y-3.5">
         <div>
-          <label for="repo-owner" class="block text-xs font-medium text-gray-700 mb-1">GitHub Username / Owner</label>
-          <input
-            id="repo-owner"
-            type="text"
-            placeholder="tbhargavreddy07-sudo"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          />
+          <label class="block text-xs font-medium text-gray-700 mb-1">GitHub Personal Access Token</label>
+          <input id="repo-token" type="password" placeholder="github_pat_..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900" />
         </div>
-
-        <div>
-          <label for="repo-name" class="block text-xs font-medium text-gray-700 mb-1">Repository Name</label>
-          <input
-            id="repo-name"
-            type="text"
-            placeholder="cseb-portal"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          />
-        </div>
-
-        <div>
-          <label for="repo-branch" class="block text-xs font-medium text-gray-700 mb-1">Branch</label>
-          <input
-            id="repo-branch"
-            type="text"
-            value="main"
-            placeholder="main"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          />
-        </div>
-
-        <div>
-          <label for="repo-pat" class="block text-xs font-medium text-gray-700 mb-1">
-            GitHub Personal Access Token <span class="text-gray-400 font-normal">(Optional • For + Add PDF upload)</span>
-          </label>
-          <input
-            id="repo-pat"
-            type="password"
-            placeholder="github_pat_..."
-            autocomplete="off"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          />
-          <p class="text-[11px] text-gray-400 mt-1">Stored only in this browser's localStorage (5,000 req/hr limit).</p>
-        </div>
-
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onclick="closeRepoConfigModal()"
-            class="px-4 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="px-5 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800"
-          >
-            Save &amp; Sync
-          </button>
+          <button type="button" onclick="closeRepoConfigModal()" class="px-4 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800">Save Token</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ADD PDF DESTINATION / TOKEN PROMPT MODAL -->
-  <div id="upload-pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-xl p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <div>
-          <h3 class="font-formal-serif text-lg font-semibold text-gray-900">
-            Upload PDF to <span id="upload-modal-subject">Subject</span>
-          </h3>
-          <p id="upload-modal-fileinfo" class="text-xs text-gray-500 mt-0.5 truncate max-w-xs"></p>
-        </div>
-        <button type="button" onclick="closeUploadModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label for="upload-pat-input" class="block text-xs font-medium text-gray-700 mb-1">
-            GitHub Token <span class="text-gray-400 font-normal">(Publishes live to GitHub for everyone)</span>
-          </label>
-          <input
-            id="upload-pat-input"
-            type="password"
-            placeholder="github_pat_..."
-            autocomplete="off"
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
-          />
-          <p class="text-[11px] text-gray-500 mt-1">
-            Saved on this device so future uploads happen in one click.
-          </p>
-        </div>
-
-        <p id="upload-modal-status" class="text-xs text-gray-700 hidden"></p>
-        <p id="upload-modal-error" class="text-xs text-red-600 hidden"></p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
-        <button
-          type="button"
-          id="btn-save-local-only"
-          onclick="confirmLocalOnlyUpload()"
-          class="px-3.5 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
-        >
-          Save Locally Only (This Browser)
-        </button>
-
-        <button
-          type="button"
-          id="btn-upload-github"
-          onclick="confirmGitHubUpload()"
-          class="px-4 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
-        >
-          Upload to GitHub
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- EMBEDDED PDF VIEWER MODAL -->
+  <!-- PDF VIEWER MODAL -->
   <div id="pdf-viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-6">
     <div class="w-full max-w-4xl h-[86vh] rounded-2xl bg-white border border-gray-200 shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-gray-200 bg-gray-50">
@@ -477,26 +200,8 @@
           <p id="pdf-modal-subtitle" class="text-xs text-gray-500">CSE - B Material</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <a
-            id="pdf-modal-download"
-            href="#"
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
-          >
-            Download PDF
-          </a>
-          <button
-            type="button"
-            onclick="closePdfViewer()"
-            class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition"
-            aria-label="Close PDF viewer"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-          </button>
+          <a id="pdf-modal-download" href="#" download target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition">Download PDF</a>
+          <button type="button" onclick="closePdfViewer()" class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition">✕</button>
         </div>
       </div>
       <iframe id="pdf-modal-frame" src="" class="w-full flex-1 bg-gray-100 border-0" title="PDF Preview"></iframe>
@@ -504,9 +209,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. EXACT 6 SUBJECTS & STATE MANAGEMENT
-    // =========================================================================
     const SUBJECTS = [
       { id: 'Java', label: 'Java', folder: 'Java' },
       { id: 'IE',   label: 'IE',   folder: 'IE' },
@@ -516,97 +218,26 @@
       { id: 'DM',   label: 'DM',   folder: 'DM' }
     ];
 
-    const STORAGE_KEYS = {
-      NOTICES: 'cseb_minimal_notices_v2',
-      REPO: 'cseb_github_repo_config_v1',
-      PAT: 'cseb_github_pat_v1'
-    };
-
-    const DEFAULT_REPO = {
-      owner: 'tbhargavreddy07-sudo',
-      repo: 'cseb-portal',
-      branch: 'main'
-    };
+    const REPO_OWNER = 'tbhargavreddy07-sudo';
+    const REPO_NAME = 'cseb-portal';
+    const REPO_BRANCH = 'main';
+    const STORAGE_KEYS = { NOTICES: 'cseb_minimal_notices_v2', TOKEN: 'cseb_gh_pat_v1' };
 
     const DEFAULT_NOTICES = [
-      {
-        text: 'DBMS & Java Mid-1 syllabus covers Units 1 and 2. Please verify your hall ticket roll numbers before Monday.',
-        roll: '25B81A0565',
-        name: 'Bhargav Reddy',
-        dateTime: '12 Dec 2026, 09:30 AM'
-      },
-      {
-        text: 'BEEE and COA lab observation records must be signed before the weekly lab session.',
-        roll: '25B81A0578',
-        name: 'Ananya Sharma',
-        dateTime: '11 Dec 2026, 04:15 PM'
-      },
-      {
-        text: 'DM tutorial sheet 2 solutions have been uploaded to the DM folder.',
-        roll: '25B81A0584',
-        name: 'Karthik Varma',
-        dateTime: '10 Dec 2026, 11:05 AM'
-      }
+      { text: 'DBMS & Java Mid-1 syllabus covers Units 1 and 2. Please verify your hall ticket roll numbers before Monday.', roll: '25B81A0572', name: 'Bhargav Reddy', dateTime: '12 Dec 2026, 09:30 AM' }
     ];
 
-    // State holding open accordion IDs, GitHub-fetched PDFs, and IndexedDB local PDFs
-    const openAccordions = new Set(['Java', 'COA']);
-    const githubPdfsBySubject = {};
-    const localPdfsBySubject = {};
-    let activeBlobUrl = null;
-    let pendingUploadContext = null; // { subjectId, files }
+    const openAccordions = new Set(['COA']);
+    const pdfsBySubject = {};
+    SUBJECTS.forEach(s => { pdfsBySubject[s.id] = []; });
 
-    SUBJECTS.forEach(sub => {
-      githubPdfsBySubject[sub.id] = [];
-      localPdfsBySubject[sub.id] = [];
-    });
-
-    // =========================================================================
-    // 2. NAVIGATION (HASH-BASED FOR GITHUB PAGES)
-    // =========================================================================
     function switchSection(event, sectionId) {
       if (event) event.preventDefault();
-
       document.getElementById('btn-notices').classList.toggle('active', sectionId === 'notices');
       document.getElementById('btn-material').classList.toggle('active', sectionId === 'material');
-
       document.getElementById('notices').classList.toggle('hidden', sectionId !== 'notices');
       document.getElementById('material').classList.toggle('hidden', sectionId !== 'material');
-
-      if (window.location.hash !== '#' + sectionId) {
-        history.replaceState(null, '', '#' + sectionId);
-      }
-    }
-
-    // =========================================================================
-    // 3. MINIMAL NOTICES (Roll Number, Name, Date & Time)
-    // =========================================================================
-    function getNotices() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.NOTICES);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(DEFAULT_NOTICES));
-          return DEFAULT_NOTICES;
-        }
-        return JSON.parse(raw);
-      } catch (e) {
-        return DEFAULT_NOTICES;
-      }
-    }
-
-    function formatCurrentDateTime() {
-      const now = new Date();
-      const datePart = now.toLocaleDateString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
-      });
-      const timePart = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
-      return `${datePart}, ${timePart}`;
+      if (window.location.hash !== '#' + sectionId) history.replaceState(null, '', '#' + sectionId);
     }
 
     function escapeHtml(str) {
@@ -615,540 +246,150 @@
       return div.innerHTML;
     }
 
+    function getNotices() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.NOTICES);
+        if (!raw) { localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(DEFAULT_NOTICES)); return DEFAULT_NOTICES; }
+        return JSON.parse(raw);
+      } catch (e) { return DEFAULT_NOTICES; }
+    }
+
     function renderNotices() {
       const container = document.getElementById('notices-list');
       const notices = getNotices();
-
-      if (!notices.length) {
-        container.innerHTML = `<div class="p-6 text-center text-sm text-gray-500">No notices posted yet.</div>`;
-        return;
-      }
-
       container.innerHTML = notices.map(item => `
         <article class="p-4 sm:p-5 hover:bg-gray-50/70 transition">
           <p class="text-sm sm:text-base text-gray-900 leading-relaxed">${escapeHtml(item.text)}</p>
           <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
-            <span class="font-medium text-gray-800">${escapeHtml(item.roll)}</span>
-            <span>•</span>
-            <span>${escapeHtml(item.name)}</span>
-            <span>•</span>
-            <span>${escapeHtml(item.dateTime)}</span>
+            <span class="font-medium text-gray-800">${escapeHtml(item.roll)}</span><span>•</span><span>${escapeHtml(item.name)}</span><span>•</span><span>${escapeHtml(item.dateTime)}</span>
           </div>
         </article>
       `).join('');
     }
 
-    function openNoticeModal() {
-      document.getElementById('notice-error').classList.add('hidden');
-      const modal = document.getElementById('notice-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('input-roll').focus();
-    }
-
-    function closeNoticeModal() {
-      const modal = document.getElementById('notice-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.getElementById('notice-form').reset();
-    }
+    function openNoticeModal() { document.getElementById('notice-modal').classList.replace('hidden', 'flex'); }
+    function closeNoticeModal() { document.getElementById('notice-modal').classList.replace('flex', 'hidden'); document.getElementById('notice-form').reset(); }
 
     function submitNotice(event) {
       event.preventDefault();
       const roll = document.getElementById('input-roll').value.trim().toUpperCase();
       const name = document.getElementById('input-name').value.trim();
       const text = document.getElementById('input-text').value.trim();
-      const errEl = document.getElementById('notice-error');
-
-      if (!roll || !name || !text) {
-        errEl.textContent = 'Please fill in Roll Number, Name, and Notice.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
+      const now = new Date();
+      const dateTime = `${now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}, ${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
       const notices = getNotices();
-      notices.unshift({
-        text,
-        roll,
-        name,
-        dateTime: formatCurrentDateTime()
-      });
-
+      notices.unshift({ text, roll, name, dateTime });
       localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(notices));
       renderNotices();
       closeNoticeModal();
     }
 
-    // =========================================================================
-    // 4. INDEXEDDB LOCAL PDF STORAGE (FOR INSTANT BROWSER UPLOADS / OFFLINE)
-    // =========================================================================
-    const DB_NAME = 'CSEB_Subject_PDFs_DB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'pdfs';
-
-    function openPdfDb() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-            store.createIndex('subject', 'subject', { unique: false });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+    function openRepoConfigModal() {
+      document.getElementById('repo-token').value = localStorage.getItem(STORAGE_KEYS.TOKEN) || '';
+      document.getElementById('repo-modal').classList.replace('hidden', 'flex');
+    }
+    function closeRepoConfigModal() { document.getElementById('repo-modal').classList.replace('flex', 'hidden'); }
+    function saveRepoConfig(event) {
+      event.preventDefault();
+      const token = document.getElementById('repo-token').value.trim();
+      if (token) localStorage.setItem(STORAGE_KEYS.TOKEN, token);
+      else localStorage.removeItem(STORAGE_KEYS.TOKEN);
+      closeRepoConfigModal();
     }
 
-    async function loadAllLocalPdfs() {
+    // ZERO RATE-LIMIT SYNC VIA ./manifest.json
+    async function refreshAllMaterials() {
+      const statusEl = document.getElementById('github-status-text');
+      statusEl.textContent = 'Syncing course manifest...';
       try {
-        const db = await openPdfDb();
-        return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.getAll();
-          req.onsuccess = () => {
-            SUBJECTS.forEach(s => { localPdfsBySubject[s.id] = []; });
-            (req.result || []).forEach(record => {
-              if (localPdfsBySubject[record.subject]) {
-                localPdfsBySubject[record.subject].push(record);
-              }
-            });
-            resolve();
-          };
-          req.onerror = () => resolve();
-        });
-      } catch (e) {
-        console.warn('IndexedDB unavailable:', e);
-      }
-    }
+        const res = await fetch(`./manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const manifest = await res.json();
+        let totalFound = 0;
 
-    async function saveFilesToIndexedDb(files, subjectId) {
-      const db = await openPdfDb();
-      for (const file of files) {
-        const arrayBuffer = await file.arrayBuffer();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          store.add({
-            subject: subjectId,
-            name: file.name,
-            size: file.size,
-            data: arrayBuffer,
-            uploadedAt: formatCurrentDateTime()
-          });
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
+        SUBJECTS.forEach(sub => {
+          const list = Array.isArray(manifest[sub.folder]) ? manifest[sub.folder] : [];
+          pdfsBySubject[sub.id] = list.map(item => ({
+            name: item.name,
+            size: item.size || 0,
+            downloadUrl: new URL(item.path, window.location.href).href
+          }));
+          totalFound += list.length;
+          if (list.length > 0) openAccordions.add(sub.id);
         });
+
+        statusEl.textContent = `Synced via manifest.json • ${totalFound} PDF${totalFound === 1 ? '' : 's'} available`;
+      } catch (err) {
+        statusEl.textContent = `Manifest sync failed (${err.message}). Click Refresh to retry.`;
       }
-      await loadAllLocalPdfs();
-      openAccordions.add(subjectId);
       renderSubjectsAccordion();
     }
 
-    function arrayBufferToBase64(buffer) {
-      const bytes = new Uint8Array(buffer);
-      const chunkSize = 0x8000;
-      let binary = '';
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        const chunk = bytes.subarray(i, i + chunkSize);
-        binary += String.fromCharCode.apply(null, chunk);
-      }
-      return btoa(binary);
-    }
-
-    async function uploadFilesToGitHubRepo(files, subjectId, token) {
-      const cfg = getRepoConfig();
-      const sub = SUBJECTS.find(s => s.id === subjectId);
-      if (!sub) return;
-
-      for (const file of files) {
-        const repoPath = `${sub.folder}/${file.name}`;
-        const encodedApiPath = `${encodeURIComponent(sub.folder)}/${encodeURIComponent(file.name)}`;
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedApiPath}`;
-
-        // 1. Check if file already exists to obtain its SHA for clean overwrite
-        let existingSha = null;
-        try {
-          const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
-            headers: {
-              'Accept': 'application/vnd.github.v3+json',
-              'Authorization': `Bearer ${token}`
-            }
-          });
-          if (checkRes.ok) {
-            const existingData = await checkRes.json();
-            existingSha = existingData.sha || null;
-          }
-        } catch (e) {}
-
-        // 2. Encode PDF to Base64 and commit via PUT
-        const buffer = await file.arrayBuffer();
-        const base64Content = arrayBufferToBase64(buffer);
-
-        const bodyPayload = {
-          message: `Upload ${file.name} to ${sub.folder}`,
-          content: base64Content,
-          branch: cfg.branch
-        };
-        if (existingSha) {
-          bodyPayload.sha = existingSha;
-        }
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Accept': 'application/vnd.github.v3+json',
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(bodyPayload)
-        });
-
-        if (!putRes.ok) {
-          let errMsg = `GitHub upload failed (${putRes.status})`;
-          try {
-            const errJson = await putRes.json();
-            if (errJson && errJson.message) errMsg = errJson.message;
-          } catch (e) {}
-          throw new Error(errMsg);
-        }
-
-        // 3. Immediately reflect the newly uploaded PDF in the UI
-        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${encodeURIComponent(cfg.branch)}/${encodeURI(repoPath)}`;
-        const existingIdx = githubPdfsBySubject[subjectId].findIndex(item => item.name === file.name);
-        const newEntry = {
-          name: file.name,
-          path: repoPath,
-          size: file.size,
-          rawUrl,
-          downloadUrl: rawUrl
-        };
-        if (existingIdx >= 0) {
-          githubPdfsBySubject[subjectId][existingIdx] = newEntry;
-        } else {
-          githubPdfsBySubject[subjectId].push(newEntry);
-          githubPdfsBySubject[subjectId].sort((a, b) => a.name.localeCompare(b.name));
-        }
-      }
-
-      openAccordions.add(subjectId);
-      renderSubjectsAccordion();
-    }
-
-    async function handlePdfButtonSelect(event, subjectId) {
-      const files = Array.from(event.target.files || []).filter(
-        f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
-      );
+    // LIVE GITHUB UPLOAD FOR + ADD PDF BUTTON
+    async function handlePdfUpload(event, subjectId) {
+      const files = Array.from(event.target.files || []);
       event.target.value = '';
       if (!files.length) return;
 
-      const savedToken = getGitHubToken();
-      if (savedToken) {
-        const statusEl = document.getElementById('github-status-text');
-        const prevStatus = statusEl.textContent;
-        statusEl.textContent = `Uploading ${files.length} PDF${files.length > 1 ? 's' : ''} to ${subjectId}/ on GitHub...`;
-        try {
-          await uploadFilesToGitHubRepo(files, subjectId, savedToken);
-          statusEl.textContent = `Uploaded ${files.map(f => f.name).join(', ')} to ${subjectId}/ on GitHub.`;
-        } catch (err) {
-          statusEl.textContent = prevStatus;
-          openUploadModal(subjectId, files, err.message);
-        }
-        return;
-      }
-
-      openUploadModal(subjectId, files);
-    }
-
-    function openUploadModal(subjectId, files, initialError = '') {
-      pendingUploadContext = { subjectId, files };
-      document.getElementById('upload-modal-subject').textContent = subjectId;
-      document.getElementById('upload-modal-fileinfo').textContent =
-        files.length === 1 ? `${files[0].name} (${formatFileSize(files[0].size)})` : `${files.length} PDF files selected`;
-
-      document.getElementById('upload-pat-input').value = getGitHubToken();
-      const statusEl = document.getElementById('upload-modal-status');
-      const errEl = document.getElementById('upload-modal-error');
-      statusEl.classList.add('hidden');
-
-      if (initialError) {
-        errEl.textContent = initialError;
-        errEl.classList.remove('hidden');
-      } else {
-        errEl.classList.add('hidden');
-      }
-
-      const modal = document.getElementById('upload-pdf-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeUploadModal() {
-      const modal = document.getElementById('upload-pdf-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      pendingUploadContext = null;
-    }
-
-    async function confirmLocalOnlyUpload() {
-      if (!pendingUploadContext) return;
-      const { subjectId, files } = pendingUploadContext;
-      try {
-        await saveFilesToIndexedDb(files, subjectId);
-        closeUploadModal();
-      } catch (err) {
-        const errEl = document.getElementById('upload-modal-error');
-        errEl.textContent = 'Could not save locally in this browser.';
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    async function confirmGitHubUpload() {
-      if (!pendingUploadContext) return;
-      const { subjectId, files } = pendingUploadContext;
-      const token = document.getElementById('upload-pat-input').value.trim();
-      const errEl = document.getElementById('upload-modal-error');
-      const statusEl = document.getElementById('upload-modal-status');
-      const uploadBtn = document.getElementById('btn-upload-github');
-
+      let token = localStorage.getItem(STORAGE_KEYS.TOKEN);
       if (!token) {
-        errEl.textContent = 'Please paste a GitHub Personal Access Token or click "Save Locally Only".';
-        errEl.classList.remove('hidden');
-        return;
+        token = prompt('Enter your GitHub Personal Access Token (github_pat_...) to upload directly to GitHub:');
+        if (!token) return;
+        localStorage.setItem(STORAGE_KEYS.TOKEN, token.trim());
       }
 
-      errEl.classList.add('hidden');
-      statusEl.textContent = 'Uploading PDF to GitHub repository...';
-      statusEl.classList.remove('hidden');
-      uploadBtn.disabled = true;
-      uploadBtn.textContent = 'Uploading...';
-
-      try {
-        localStorage.setItem(STORAGE_KEYS.PAT, token);
-        await uploadFilesToGitHubRepo(files, subjectId, token);
-        document.getElementById('github-status-text').textContent =
-          `Uploaded ${files.map(f => f.name).join(', ')} to ${subjectId}/ on GitHub.`;
-        closeUploadModal();
-      } catch (err) {
-        statusEl.classList.add('hidden');
-        errEl.textContent = err.message || 'GitHub upload failed. Check token permissions.';
-        errEl.classList.remove('hidden');
-      } finally {
-        uploadBtn.disabled = false;
-        uploadBtn.textContent = 'Upload to GitHub';
-      }
-    }
-
-    async function deleteLocalPdf(id, subjectId) {
-      try {
-        const db = await openPdfDb();
-        await new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).delete(id);
-          tx.oncomplete = () => resolve();
-        });
-        await loadAllLocalPdfs();
-        renderSubjectsAccordion();
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    // =========================================================================
-    // 5. PRIMARY MANIFEST.JSON SYNC (ZERO RATE LIMITS) + GITHUB API FALLBACK
-    // =========================================================================
-    function getGitHubToken() {
-      try {
-        return (localStorage.getItem(STORAGE_KEYS.PAT) || '').trim();
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function getRepoConfig() {
-      // 1. Check saved manual config first
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.REPO) || 'null');
-        if (saved && saved.owner && saved.repo) {
-          return {
-            owner: saved.owner.trim(),
-            repo: saved.repo.trim(),
-            branch: (saved.branch || 'main').trim()
-          };
-        }
-      } catch (e) {}
-
-      // 2. Auto-detect from GitHub Pages URL: https://<owner>.github.io/<repo>/
-      const host = window.location.hostname;
-      if (host.endsWith('.github.io')) {
-        const owner = host.replace('.github.io', '');
-        const pathParts = window.location.pathname.split('/').filter(Boolean);
-        const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
-        return { owner, repo, branch: 'main' };
-      }
-
-      // 3. Default out-of-the-box repository
-      return { ...DEFAULT_REPO };
-    }
-
-    function openRepoConfigModal() {
-      const cfg = getRepoConfig();
-      document.getElementById('repo-owner').value = cfg.owner;
-      document.getElementById('repo-name').value = cfg.repo;
-      document.getElementById('repo-branch').value = cfg.branch || 'main';
-      document.getElementById('repo-pat').value = getGitHubToken();
-
-      const modal = document.getElementById('repo-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeRepoConfigModal() {
-      const modal = document.getElementById('repo-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveRepoConfig(event) {
-      event.preventDefault();
-      const owner = document.getElementById('repo-owner').value.trim() || DEFAULT_REPO.owner;
-      const repo = document.getElementById('repo-name').value.trim() || DEFAULT_REPO.repo;
-      const branch = document.getElementById('repo-branch').value.trim() || 'main';
-      const pat = document.getElementById('repo-pat').value.trim();
-
-      localStorage.setItem(STORAGE_KEYS.REPO, JSON.stringify({ owner, repo, branch }));
-      if (pat) {
-        localStorage.setItem(STORAGE_KEYS.PAT, pat);
-      } else {
-        localStorage.removeItem(STORAGE_KEYS.PAT);
-      }
-
-      closeRepoConfigModal();
-      refreshAllGitHubFolders(true);
-    }
-
-    function buildFileUrls(cfg, relPath) {
-      const encodedRel = encodeURI(relPath);
-      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${encodeURIComponent(cfg.branch)}/${encodedRel}`;
-      const isSameGitHubPagesSite =
-        window.location.hostname === `${cfg.owner}.github.io` &&
-        (window.location.pathname.startsWith(`/${cfg.repo}/`) || window.location.pathname === `/${cfg.repo}`);
-
-      const downloadUrl = isSameGitHubPagesSite ? `./${encodedRel}` : rawUrl;
-      return { rawUrl, downloadUrl };
-    }
-
-    async function refreshAllGitHubFolders(forceNotify = false) {
-      const cfg = getRepoConfig();
       const statusEl = document.getElementById('github-status-text');
-      const token = getGitHubToken();
+      for (const file of files) {
+        statusEl.textContent = `Uploading ${file.name} to ${subjectId}/...`;
+        try {
+          const buffer = await file.arrayBuffer();
+          const bytes = new Uint8Array(buffer);
+          let binary = '';
+          for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+          const base64Content = btoa(binary);
 
-      statusEl.textContent = `Loading course PDFs for ${cfg.owner}/${cfg.repo}...`;
+          const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encodeURIComponent(subjectId)}/${encodeURIComponent(file.name)}`;
+          let sha = undefined;
+          const checkRes = await fetch(apiPath, { headers: { Authorization: `Bearer ${token}` } });
+          if (checkRes.ok) {
+            const existing = await checkRes.json();
+            sha = existing.sha;
+          }
 
-      // 1. PRIMARY: Fetch ./manifest.json directly from GitHub Pages (0 API calls, 0 rate limits)
-      try {
-        const manifestRes = await fetch(`./manifest.json?t=${Date.now()}`, {
-          cache: 'no-store'
-        });
-
-        if (manifestRes.ok) {
-          const manifestData = await manifestRes.json();
-          let totalFound = 0;
-
-          SUBJECTS.forEach(sub => {
-            const entries = Array.isArray(manifestData[sub.folder])
-              ? manifestData[sub.folder]
-              : (Array.isArray(manifestData[sub.id]) ? manifestData[sub.id] : []);
-
-            githubPdfsBySubject[sub.id] = entries
-              .filter(item => item && item.name && item.name.toLowerCase().endsWith('.pdf'))
-              .map(item => {
-                const relPath = item.path || `${sub.folder}/${item.name}`;
-                const urls = buildFileUrls(cfg, relPath);
-                return {
-                  name: item.name,
-                  path: relPath,
-                  size: item.size || 0,
-                  rawUrl: urls.rawUrl,
-                  downloadUrl: urls.downloadUrl
-                };
-              });
-
-            totalFound += githubPdfsBySubject[sub.id].length;
+          const putRes = await fetch(apiPath, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: `Upload ${file.name} to ${subjectId}`,
+              content: base64Content,
+              branch: REPO_BRANCH,
+              ...(sha ? { sha } : {})
+            })
           });
 
-          statusEl.textContent = `Synced with ${cfg.owner}/${cfg.repo} • ${totalFound} PDF${totalFound === 1 ? '' : 's'} available`;
+          if (!putRes.ok) {
+            const errData = await putRes.json();
+            throw new Error(errData.message || `HTTP ${putRes.status}`);
+          }
+
+          pdfsBySubject[subjectId].push({
+            name: file.name,
+            size: file.size,
+            downloadUrl: `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/${encodeURIComponent(subjectId)}/${encodeURIComponent(file.name)}`
+          });
+          openAccordions.add(subjectId);
           renderSubjectsAccordion();
-          return;
+          statusEl.textContent = `Uploaded ${file.name} to GitHub! Manifest updates in ~30s.`;
+        } catch (err) {
+          alert(`Upload failed: ${err.message}`);
+          statusEl.textContent = `Upload failed: ${err.message}`;
         }
-      } catch (e) {
-        // Manifest unavailable (e.g., running locally via file://); fall back to GitHub API below
       }
-
-      // 2. FALLBACK: GitHub Contents API (uses Bearer token if saved for 5,000 req/hr limit)
-      let totalFound = 0;
-      let rateLimited = false;
-      const apiHeaders = { 'Accept': 'application/vnd.github.v3+json' };
-      if (token) {
-        apiHeaders['Authorization'] = `Bearer ${token}`;
-      }
-
-      await Promise.all(
-        SUBJECTS.map(async (sub) => {
-          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(sub.folder)}?ref=${encodeURIComponent(cfg.branch)}`;
-          try {
-            const response = await fetch(apiUrl, { headers: apiHeaders });
-
-            if (response.status === 404) {
-              githubPdfsBySubject[sub.id] = [];
-              return;
-            }
-
-            if (response.status === 403) {
-              rateLimited = true;
-              return;
-            }
-
-            if (!response.ok) {
-              return;
-            }
-
-            const items = await response.json();
-            if (Array.isArray(items)) {
-              const pdfFiles = items
-                .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.pdf'))
-                .map(item => {
-                  const relPath = item.path || `${sub.folder}/${item.name}`;
-                  const urls = buildFileUrls(cfg, relPath);
-                  return {
-                    name: item.name,
-                    path: relPath,
-                    size: item.size || 0,
-                    rawUrl: item.download_url || urls.rawUrl,
-                    downloadUrl: item.download_url || urls.downloadUrl
-                  };
-                });
-              githubPdfsBySubject[sub.id] = pdfFiles;
-              totalFound += pdfFiles.length;
-            }
-          } catch (err) {}
-        })
-      );
-
-      if (rateLimited && totalFound === 0) {
-        statusEl.textContent = `GitHub API rate limit on shared Wi-Fi. Open on GitHub Pages or add a token in Repo Settings.`;
-      } else {
-        statusEl.textContent = `Connected to ${cfg.owner}/${cfg.repo} • ${totalFound} PDF${totalFound === 1 ? '' : 's'} synced`;
-      }
-
-      renderSubjectsAccordion();
     }
 
-    // =========================================================================
-    // 6. FALL-DOWN ACCORDION RENDERING & PDF PREVIEW
-    // =========================================================================
     function formatFileSize(bytes) {
       if (!bytes || bytes <= 0) return '';
       if (bytes < 1024) return `${bytes} B`;
@@ -1157,147 +398,51 @@
     }
 
     function toggleAccordion(subjectId) {
-      if (openAccordions.has(subjectId)) {
-        openAccordions.delete(subjectId);
-      } else {
-        openAccordions.add(subjectId);
-      }
+      if (openAccordions.has(subjectId)) openAccordions.delete(subjectId);
+      else openAccordions.add(subjectId);
       renderSubjectsAccordion();
     }
 
     function renderSubjectsAccordion() {
       const container = document.getElementById('subjects-accordion');
-
       container.innerHTML = SUBJECTS.map(sub => {
         const isOpen = openAccordions.has(sub.id);
-        const ghFiles = githubPdfsBySubject[sub.id] || [];
-        const localFiles = localPdfsBySubject[sub.id] || [];
-        const totalCount = ghFiles.length + localFiles.length;
-
-        const fileRowsHtml = totalCount === 0
-          ? `
-            <div class="px-4 py-5 text-center text-xs sm:text-sm text-gray-500">
-              No PDFs uploaded in <code class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">${escapeHtml(sub.folder)}/</code> yet.
-            </div>
-          `
-          : `
-            <div class="divide-y divide-gray-100">
-              ${ghFiles.map(file => `
-                <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-gray-50 transition">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-700 border border-red-100 text-[10px] font-bold shrink-0">
-                      PDF
-                    </span>
-                    <div class="min-w-0">
-                      <p class="text-sm font-medium text-gray-900 truncate" title="${escapeHtml(file.name)}">
-                        ${escapeHtml(file.name)}
-                      </p>
-                      <p class="text-[11px] text-gray-500">
-                        GitHub Folder • ${formatFileSize(file.size)}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onclick='openRemotePdf(${JSON.stringify(file.name)}, ${JSON.stringify(file.rawUrl || file.downloadUrl)}, ${JSON.stringify(file.downloadUrl)}, ${JSON.stringify(sub.label)})'
-                      class="px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-800 hover:bg-gray-100 transition"
-                    >
-                      Open
-                    </button>
-                    <a
-                      href="${escapeHtml(file.downloadUrl)}"
-                      download="${escapeHtml(file.name)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
-                    >
-                      Download
-                    </a>
+        const files = pdfsBySubject[sub.id] || [];
+        const fileRowsHtml = files.length === 0
+          ? `<div class="px-4 py-5 text-center text-xs sm:text-sm text-gray-500">No PDFs in <code>${escapeHtml(sub.folder)}/</code> yet.</div>`
+          : `<div class="divide-y divide-gray-100">${files.map(file => `
+              <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-gray-50 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-700 border border-red-100 text-[10px] font-bold shrink-0">PDF</span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-gray-900 truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</p>
+                    <p class="text-[11px] text-gray-500">${formatFileSize(file.size)}</p>
                   </div>
                 </div>
-              `).join('')}
-
-              ${localFiles.map(file => `
-                <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-gray-50 transition">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 text-gray-800 border border-gray-200 text-[10px] font-bold shrink-0">
-                      PDF
-                    </span>
-                    <div class="min-w-0">
-                      <p class="text-sm font-medium text-gray-900 truncate" title="${escapeHtml(file.name)}">
-                        ${escapeHtml(file.name)}
-                      </p>
-                      <p class="text-[11px] text-gray-500">
-                        Local Upload • ${formatFileSize(file.size)}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onclick="openLocalPdf(${file.id})"
-                      class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
-                    >
-                      Open
-                    </button>
-                    <button
-                      type="button"
-                      onclick="deleteLocalPdf(${file.id}, '${sub.id}')"
-                      class="p-1.5 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 transition"
-                      title="Remove local PDF"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                      </svg>
-                    </button>
-                  </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick='openRemotePdf(${JSON.stringify(file.name)}, ${JSON.stringify(file.downloadUrl)}, ${JSON.stringify(sub.label)})' class="px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-800 hover:bg-gray-100 transition">Open</button>
+                  <a href="${escapeHtml(file.downloadUrl)}" download="${escapeHtml(file.name)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition">Download</a>
                 </div>
-              `).join('')}
-            </div>
-          `;
+              </div>
+            `).join('')}</div>`;
 
         return `
           <div class="accordion-item ${isOpen ? 'open' : ''} rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-2xs transition">
-            <!-- Subject Fall-Down Trigger Header -->
-            <button
-              type="button"
-              onclick="toggleAccordion('${sub.id}')"
-              aria-expanded="${isOpen}"
-              class="w-full flex items-center justify-between px-4 sm:px-5 py-4 text-left hover:bg-gray-50/80 transition focus:outline-none"
-            >
+            <button type="button" onclick="toggleAccordion('${sub.id}')" aria-expanded="${isOpen}" class="w-full flex items-center justify-between px-4 sm:px-5 py-4 text-left hover:bg-gray-50/80 transition focus:outline-none">
               <div class="flex items-center gap-3">
                 <span class="font-formal-serif text-lg sm:text-xl font-semibold text-gray-900">${escapeHtml(sub.label)}</span>
-                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200">
-                  ${totalCount} ${totalCount === 1 ? 'PDF' : 'PDFs'}
-                </span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200">${files.length} ${files.length === 1 ? 'PDF' : 'PDFs'}</span>
               </div>
-
-              <div class="flex items-center gap-3">
-                <span class="hidden sm:inline text-xs text-gray-400">/${escapeHtml(sub.folder)}</span>
-                <svg class="accordion-chevron w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </div>
+              <svg class="accordion-chevron w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </button>
-
-            <!-- Collapsible Fall-Down Drawer -->
             <div class="accordion-body border-t ${isOpen ? 'border-gray-200' : 'border-transparent'}">
               <div class="accordion-inner">
                 ${fileRowsHtml}
-
-                <!-- Subtle Upload PDF Bar inside Subject Dropdown -->
                 <div class="px-4 py-2.5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between">
                   <span class="text-[11px] text-gray-500">Folder: <strong>${escapeHtml(sub.folder)}/</strong></span>
                   <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 cursor-pointer transition">
                     <span>+ Add PDF</span>
-                    <input
-                      type="file"
-                      accept="application/pdf,.pdf"
-                      multiple
-                      class="hidden"
-                      onchange="handlePdfButtonSelect(event, '${sub.id}')"
-                    />
+                    <input type="file" accept="application/pdf,.pdf" multiple class="hidden" onchange="handlePdfUpload(event, '${sub.id}')" />
                   </label>
                 </div>
               </div>
@@ -1307,83 +452,28 @@
       }).join('');
     }
 
-    function openRemotePdf(fileName, rawUrl, downloadUrl, subjectLabel) {
-      if (activeBlobUrl) {
-        URL.revokeObjectURL(activeBlobUrl);
-        activeBlobUrl = null;
-      }
-
-      // Google Docs viewer requires a publicly reachable absolute URL (raw.githubusercontent.com)
-      const viewerSource = rawUrl || downloadUrl;
-      const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(viewerSource)}&embedded=true`;
-
+    function openRemotePdf(fileName, downloadUrl, subjectLabel) {
+      const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(downloadUrl)}&embedded=true`;
       document.getElementById('pdf-modal-title').textContent = fileName;
-      document.getElementById('pdf-modal-subtitle').textContent = `${subjectLabel} • GitHub Repository PDF`;
+      document.getElementById('pdf-modal-subtitle').textContent = `${subjectLabel} • Course Material`;
       const dlBtn = document.getElementById('pdf-modal-download');
-      dlBtn.href = downloadUrl || viewerSource;
+      dlBtn.href = downloadUrl;
       dlBtn.setAttribute('download', fileName);
-
       document.getElementById('pdf-modal-frame').src = viewerUrl;
-      const modal = document.getElementById('pdf-viewer-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    async function openLocalPdf(id) {
-      try {
-        const db = await openPdfDb();
-        const record = await new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).get(id);
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        });
-
-        if (!record) return;
-
-        if (activeBlobUrl) {
-          URL.revokeObjectURL(activeBlobUrl);
-        }
-
-        const blob = new Blob([record.data], { type: 'application/pdf' });
-        activeBlobUrl = URL.createObjectURL(blob);
-
-        document.getElementById('pdf-modal-title').textContent = record.name;
-        document.getElementById('pdf-modal-subtitle').textContent = `${record.subject} • Local PDF`;
-        const dlBtn = document.getElementById('pdf-modal-download');
-        dlBtn.href = activeBlobUrl;
-        dlBtn.setAttribute('download', record.name);
-
-        document.getElementById('pdf-modal-frame').src = activeBlobUrl;
-        const modal = document.getElementById('pdf-viewer-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } catch (e) {
-        console.error(e);
-      }
+      document.getElementById('pdf-viewer-modal').classList.replace('hidden', 'flex');
     }
 
     function closePdfViewer() {
-      const modal = document.getElementById('pdf-viewer-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('pdf-viewer-modal').classList.replace('flex', 'hidden');
       document.getElementById('pdf-modal-frame').src = '';
     }
 
-    // =========================================================================
-    // 7. INITIALIZATION
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('DOMContentLoaded', () => {
       renderNotices();
-      await loadAllLocalPdfs();
       renderSubjectsAccordion();
-      refreshAllGitHubFolders(false);
-
-      // Respect URL hash on direct load (#material or #notices)
+      refreshAllMaterials();
       const initialHash = window.location.hash.replace('#', '');
-      if (initialHash === 'material' || initialHash === 'notices') {
-        switchSection(null, initialHash);
-      }
+      if (initialHash === 'material' || initialHash === 'notices') switchSection(null, initialHash);
     });
   </script>
 </body>
