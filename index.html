@@ -19,7 +19,7 @@
       --border-hairline: #e5e7eb;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -253,7 +253,7 @@
           <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">DBMS</code>,
           <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">COA</code>, and
           <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">DM</code>
-          in your GitHub repository. Any <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">.pdf</code> you upload into a subject folder automatically appears inside its dropdown with the exact PDF filename.
+          in your GitHub repository. Any <code class="px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-800">.pdf</code> uploaded into a subject folder (via GitHub or the <strong>+ Add PDF</strong> button) appears inside its dropdown with the exact PDF filename.
         </p>
       </div>
     </section>
@@ -340,7 +340,7 @@
       </div>
 
       <p class="text-xs text-gray-600 leading-relaxed">
-        On GitHub Pages (<code class="text-gray-800">username.github.io/repo</code>), this is detected automatically. You can also enter your GitHub username and repository name below to test locally or on a custom domain.
+        Viewing and downloading PDFs works automatically for all students via <code class="text-gray-800">manifest.json</code> with zero token required. To upload PDFs directly to GitHub using <strong>+ Add PDF</strong>, paste a Fine-Grained Personal Access Token with <strong>Contents: Read &amp; write</strong> access to this repo.
       </p>
 
       <form onsubmit="saveRepoConfig(event)" class="space-y-3.5">
@@ -349,7 +349,7 @@
           <input
             id="repo-owner"
             type="text"
-            placeholder="e.g., tbhargavreddy07"
+            placeholder="tbhargavreddy07-sudo"
             class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
           />
         </div>
@@ -359,7 +359,7 @@
           <input
             id="repo-name"
             type="text"
-            placeholder="e.g., cseb-portal"
+            placeholder="cseb-portal"
             class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
           />
         </div>
@@ -373,6 +373,20 @@
             placeholder="main"
             class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
           />
+        </div>
+
+        <div>
+          <label for="repo-pat" class="block text-xs font-medium text-gray-700 mb-1">
+            GitHub Personal Access Token <span class="text-gray-400 font-normal">(Optional • For + Add PDF upload)</span>
+          </label>
+          <input
+            id="repo-pat"
+            type="password"
+            placeholder="github_pat_..."
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          />
+          <p class="text-[11px] text-gray-400 mt-1">Stored only in this browser's localStorage (5,000 req/hr limit).</p>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -391,6 +405,66 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ADD PDF DESTINATION / TOKEN PROMPT MODAL -->
+  <div id="upload-pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div>
+          <h3 class="font-formal-serif text-lg font-semibold text-gray-900">
+            Upload PDF to <span id="upload-modal-subject">Subject</span>
+          </h3>
+          <p id="upload-modal-fileinfo" class="text-xs text-gray-500 mt-0.5 truncate max-w-xs"></p>
+        </div>
+        <button type="button" onclick="closeUploadModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="upload-pat-input" class="block text-xs font-medium text-gray-700 mb-1">
+            GitHub Token <span class="text-gray-400 font-normal">(Publishes live to GitHub for everyone)</span>
+          </label>
+          <input
+            id="upload-pat-input"
+            type="password"
+            placeholder="github_pat_..."
+            autocomplete="off"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-gray-900"
+          />
+          <p class="text-[11px] text-gray-500 mt-1">
+            Saved on this device so future uploads happen in one click.
+          </p>
+        </div>
+
+        <p id="upload-modal-status" class="text-xs text-gray-700 hidden"></p>
+        <p id="upload-modal-error" class="text-xs text-red-600 hidden"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+        <button
+          type="button"
+          id="btn-save-local-only"
+          onclick="confirmLocalOnlyUpload()"
+          class="px-3.5 py-2 rounded-full text-xs font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition"
+        >
+          Save Locally Only (This Browser)
+        </button>
+
+        <button
+          type="button"
+          id="btn-upload-github"
+          onclick="confirmGitHubUpload()"
+          class="px-4 py-2 rounded-full text-xs font-medium bg-gray-900 text-white hover:bg-gray-800 transition"
+        >
+          Upload to GitHub
+        </button>
+      </div>
     </div>
   </div>
 
@@ -444,7 +518,14 @@
 
     const STORAGE_KEYS = {
       NOTICES: 'cseb_minimal_notices_v2',
-      REPO: 'cseb_github_repo_config_v1'
+      REPO: 'cseb_github_repo_config_v1',
+      PAT: 'cseb_github_pat_v1'
+    };
+
+    const DEFAULT_REPO = {
+      owner: 'tbhargavreddy07-sudo',
+      repo: 'cseb-portal',
+      branch: 'main'
     };
 
     const DEFAULT_NOTICES = [
@@ -469,10 +550,11 @@
     ];
 
     // State holding open accordion IDs, GitHub-fetched PDFs, and IndexedDB local PDFs
-    const openAccordions = new Set(['Java']);
+    const openAccordions = new Set(['Java', 'COA']);
     const githubPdfsBySubject = {};
     const localPdfsBySubject = {};
     let activeBlobUrl = null;
+    let pendingUploadContext = null; // { subjectId, files }
 
     SUBJECTS.forEach(sub => {
       githubPdfsBySubject[sub.id] = [];
@@ -642,38 +724,220 @@
       }
     }
 
-    async function handleLocalPdfUpload(event, subjectId) {
-      const files = Array.from(event.target.files || []);
+    async function saveFilesToIndexedDb(files, subjectId) {
+      const db = await openPdfDb();
+      for (const file of files) {
+        const arrayBuffer = await file.arrayBuffer();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.add({
+            subject: subjectId,
+            name: file.name,
+            size: file.size,
+            data: arrayBuffer,
+            uploadedAt: formatCurrentDateTime()
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+      await loadAllLocalPdfs();
+      openAccordions.add(subjectId);
+      renderSubjectsAccordion();
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(i, i + chunkSize);
+        binary += String.fromCharCode.apply(null, chunk);
+      }
+      return btoa(binary);
+    }
+
+    async function uploadFilesToGitHubRepo(files, subjectId, token) {
+      const cfg = getRepoConfig();
+      const sub = SUBJECTS.find(s => s.id === subjectId);
+      if (!sub) return;
+
+      for (const file of files) {
+        const repoPath = `${sub.folder}/${file.name}`;
+        const encodedApiPath = `${encodeURIComponent(sub.folder)}/${encodeURIComponent(file.name)}`;
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedApiPath}`;
+
+        // 1. Check if file already exists to obtain its SHA for clean overwrite
+        let existingSha = null;
+        try {
+          const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+            headers: {
+              'Accept': 'application/vnd.github.v3+json',
+              'Authorization': `Bearer ${token}`
+            }
+          });
+          if (checkRes.ok) {
+            const existingData = await checkRes.json();
+            existingSha = existingData.sha || null;
+          }
+        } catch (e) {}
+
+        // 2. Encode PDF to Base64 and commit via PUT
+        const buffer = await file.arrayBuffer();
+        const base64Content = arrayBufferToBase64(buffer);
+
+        const bodyPayload = {
+          message: `Upload ${file.name} to ${sub.folder}`,
+          content: base64Content,
+          branch: cfg.branch
+        };
+        if (existingSha) {
+          bodyPayload.sha = existingSha;
+        }
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
+        });
+
+        if (!putRes.ok) {
+          let errMsg = `GitHub upload failed (${putRes.status})`;
+          try {
+            const errJson = await putRes.json();
+            if (errJson && errJson.message) errMsg = errJson.message;
+          } catch (e) {}
+          throw new Error(errMsg);
+        }
+
+        // 3. Immediately reflect the newly uploaded PDF in the UI
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${encodeURIComponent(cfg.branch)}/${encodeURI(repoPath)}`;
+        const existingIdx = githubPdfsBySubject[subjectId].findIndex(item => item.name === file.name);
+        const newEntry = {
+          name: file.name,
+          path: repoPath,
+          size: file.size,
+          rawUrl,
+          downloadUrl: rawUrl
+        };
+        if (existingIdx >= 0) {
+          githubPdfsBySubject[subjectId][existingIdx] = newEntry;
+        } else {
+          githubPdfsBySubject[subjectId].push(newEntry);
+          githubPdfsBySubject[subjectId].sort((a, b) => a.name.localeCompare(b.name));
+        }
+      }
+
+      openAccordions.add(subjectId);
+      renderSubjectsAccordion();
+    }
+
+    async function handlePdfButtonSelect(event, subjectId) {
+      const files = Array.from(event.target.files || []).filter(
+        f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+      );
+      event.target.value = '';
       if (!files.length) return;
 
-      try {
-        const db = await openPdfDb();
-        for (const file of files) {
-          if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-            continue;
-          }
-          const arrayBuffer = await file.arrayBuffer();
-          await new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, 'readwrite');
-            const store = tx.objectStore(STORE_NAME);
-            store.add({
-              subject: subjectId,
-              name: file.name,
-              size: file.size,
-              data: arrayBuffer,
-              uploadedAt: formatCurrentDateTime()
-            });
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => reject(tx.error);
-          });
+      const savedToken = getGitHubToken();
+      if (savedToken) {
+        const statusEl = document.getElementById('github-status-text');
+        const prevStatus = statusEl.textContent;
+        statusEl.textContent = `Uploading ${files.length} PDF${files.length > 1 ? 's' : ''} to ${subjectId}/ on GitHub...`;
+        try {
+          await uploadFilesToGitHubRepo(files, subjectId, savedToken);
+          statusEl.textContent = `Uploaded ${files.map(f => f.name).join(', ')} to ${subjectId}/ on GitHub.`;
+        } catch (err) {
+          statusEl.textContent = prevStatus;
+          openUploadModal(subjectId, files, err.message);
         }
-        await loadAllLocalPdfs();
-        openAccordions.add(subjectId);
-        renderSubjectsAccordion();
+        return;
+      }
+
+      openUploadModal(subjectId, files);
+    }
+
+    function openUploadModal(subjectId, files, initialError = '') {
+      pendingUploadContext = { subjectId, files };
+      document.getElementById('upload-modal-subject').textContent = subjectId;
+      document.getElementById('upload-modal-fileinfo').textContent =
+        files.length === 1 ? `${files[0].name} (${formatFileSize(files[0].size)})` : `${files.length} PDF files selected`;
+
+      document.getElementById('upload-pat-input').value = getGitHubToken();
+      const statusEl = document.getElementById('upload-modal-status');
+      const errEl = document.getElementById('upload-modal-error');
+      statusEl.classList.add('hidden');
+
+      if (initialError) {
+        errEl.textContent = initialError;
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('upload-pdf-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      const modal = document.getElementById('upload-pdf-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingUploadContext = null;
+    }
+
+    async function confirmLocalOnlyUpload() {
+      if (!pendingUploadContext) return;
+      const { subjectId, files } = pendingUploadContext;
+      try {
+        await saveFilesToIndexedDb(files, subjectId);
+        closeUploadModal();
       } catch (err) {
-        console.error('Failed to store PDF locally:', err);
+        const errEl = document.getElementById('upload-modal-error');
+        errEl.textContent = 'Could not save locally in this browser.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function confirmGitHubUpload() {
+      if (!pendingUploadContext) return;
+      const { subjectId, files } = pendingUploadContext;
+      const token = document.getElementById('upload-pat-input').value.trim();
+      const errEl = document.getElementById('upload-modal-error');
+      const statusEl = document.getElementById('upload-modal-status');
+      const uploadBtn = document.getElementById('btn-upload-github');
+
+      if (!token) {
+        errEl.textContent = 'Please paste a GitHub Personal Access Token or click "Save Locally Only".';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      statusEl.textContent = 'Uploading PDF to GitHub repository...';
+      statusEl.classList.remove('hidden');
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = 'Uploading...';
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.PAT, token);
+        await uploadFilesToGitHubRepo(files, subjectId, token);
+        document.getElementById('github-status-text').textContent =
+          `Uploaded ${files.map(f => f.name).join(', ')} to ${subjectId}/ on GitHub.`;
+        closeUploadModal();
+      } catch (err) {
+        statusEl.classList.add('hidden');
+        errEl.textContent = err.message || 'GitHub upload failed. Check token permissions.';
+        errEl.classList.remove('hidden');
       } finally {
-        event.target.value = '';
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'Upload to GitHub';
       }
     }
 
@@ -693,8 +957,16 @@
     }
 
     // =========================================================================
-    // 5. AUTOMATIC GITHUB REPOSITORY FOLDER DETECTION & PDF FETCHING
+    // 5. PRIMARY MANIFEST.JSON SYNC (ZERO RATE LIMITS) + GITHUB API FALLBACK
     // =========================================================================
+    function getGitHubToken() {
+      try {
+        return (localStorage.getItem(STORAGE_KEYS.PAT) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
     function getRepoConfig() {
       // 1. Check saved manual config first
       try {
@@ -717,7 +989,8 @@
         return { owner, repo, branch: 'main' };
       }
 
-      return { owner: '', repo: '', branch: 'main' };
+      // 3. Default out-of-the-box repository
+      return { ...DEFAULT_REPO };
     }
 
     function openRepoConfigModal() {
@@ -725,6 +998,7 @@
       document.getElementById('repo-owner').value = cfg.owner;
       document.getElementById('repo-name').value = cfg.repo;
       document.getElementById('repo-branch').value = cfg.branch || 'main';
+      document.getElementById('repo-pat').value = getGitHubToken();
 
       const modal = document.getElementById('repo-modal');
       modal.classList.remove('hidden');
@@ -739,46 +1013,105 @@
 
     function saveRepoConfig(event) {
       event.preventDefault();
-      const owner = document.getElementById('repo-owner').value.trim();
-      const repo = document.getElementById('repo-name').value.trim();
+      const owner = document.getElementById('repo-owner').value.trim() || DEFAULT_REPO.owner;
+      const repo = document.getElementById('repo-name').value.trim() || DEFAULT_REPO.repo;
       const branch = document.getElementById('repo-branch').value.trim() || 'main';
+      const pat = document.getElementById('repo-pat').value.trim();
 
       localStorage.setItem(STORAGE_KEYS.REPO, JSON.stringify({ owner, repo, branch }));
+      if (pat) {
+        localStorage.setItem(STORAGE_KEYS.PAT, pat);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.PAT);
+      }
+
       closeRepoConfigModal();
       refreshAllGitHubFolders(true);
+    }
+
+    function buildFileUrls(cfg, relPath) {
+      const encodedRel = encodeURI(relPath);
+      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${encodeURIComponent(cfg.branch)}/${encodedRel}`;
+      const isSameGitHubPagesSite =
+        window.location.hostname === `${cfg.owner}.github.io` &&
+        (window.location.pathname.startsWith(`/${cfg.repo}/`) || window.location.pathname === `/${cfg.repo}`);
+
+      const downloadUrl = isSameGitHubPagesSite ? `./${encodedRel}` : rawUrl;
+      return { rawUrl, downloadUrl };
     }
 
     async function refreshAllGitHubFolders(forceNotify = false) {
       const cfg = getRepoConfig();
       const statusEl = document.getElementById('github-status-text');
+      const token = getGitHubToken();
 
-      if (!cfg.owner || !cfg.repo) {
-        statusEl.textContent = 'Deploy to GitHub Pages or click "Repo Settings" to link your GitHub folders.';
-        renderSubjectsAccordion();
-        return;
+      statusEl.textContent = `Loading course PDFs for ${cfg.owner}/${cfg.repo}...`;
+
+      // 1. PRIMARY: Fetch ./manifest.json directly from GitHub Pages (0 API calls, 0 rate limits)
+      try {
+        const manifestRes = await fetch(`./manifest.json?t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+
+        if (manifestRes.ok) {
+          const manifestData = await manifestRes.json();
+          let totalFound = 0;
+
+          SUBJECTS.forEach(sub => {
+            const entries = Array.isArray(manifestData[sub.folder])
+              ? manifestData[sub.folder]
+              : (Array.isArray(manifestData[sub.id]) ? manifestData[sub.id] : []);
+
+            githubPdfsBySubject[sub.id] = entries
+              .filter(item => item && item.name && item.name.toLowerCase().endsWith('.pdf'))
+              .map(item => {
+                const relPath = item.path || `${sub.folder}/${item.name}`;
+                const urls = buildFileUrls(cfg, relPath);
+                return {
+                  name: item.name,
+                  path: relPath,
+                  size: item.size || 0,
+                  rawUrl: urls.rawUrl,
+                  downloadUrl: urls.downloadUrl
+                };
+              });
+
+            totalFound += githubPdfsBySubject[sub.id].length;
+          });
+
+          statusEl.textContent = `Synced with ${cfg.owner}/${cfg.repo} • ${totalFound} PDF${totalFound === 1 ? '' : 's'} available`;
+          renderSubjectsAccordion();
+          return;
+        }
+      } catch (e) {
+        // Manifest unavailable (e.g., running locally via file://); fall back to GitHub API below
       }
 
-      statusEl.textContent = `Syncing folders from github.com/${cfg.owner}/${cfg.repo}...`;
-
+      // 2. FALLBACK: GitHub Contents API (uses Bearer token if saved for 5,000 req/hr limit)
       let totalFound = 0;
-      let anyError = false;
+      let rateLimited = false;
+      const apiHeaders = { 'Accept': 'application/vnd.github.v3+json' };
+      if (token) {
+        apiHeaders['Authorization'] = `Bearer ${token}`;
+      }
 
       await Promise.all(
         SUBJECTS.map(async (sub) => {
           const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(sub.folder)}?ref=${encodeURIComponent(cfg.branch)}`;
           try {
-            const response = await fetch(apiUrl, {
-              headers: { 'Accept': 'application/vnd.github.v3+json' }
-            });
+            const response = await fetch(apiUrl, { headers: apiHeaders });
 
             if (response.status === 404) {
-              // Folder not created in GitHub repo yet
               githubPdfsBySubject[sub.id] = [];
               return;
             }
 
+            if (response.status === 403) {
+              rateLimited = true;
+              return;
+            }
+
             if (!response.ok) {
-              anyError = true;
               return;
             }
 
@@ -786,23 +1119,26 @@
             if (Array.isArray(items)) {
               const pdfFiles = items
                 .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.pdf'))
-                .map(item => ({
-                  name: item.name,
-                  size: item.size || 0,
-                  downloadUrl: item.download_url,
-                  htmlUrl: item.html_url
-                }));
+                .map(item => {
+                  const relPath = item.path || `${sub.folder}/${item.name}`;
+                  const urls = buildFileUrls(cfg, relPath);
+                  return {
+                    name: item.name,
+                    path: relPath,
+                    size: item.size || 0,
+                    rawUrl: item.download_url || urls.rawUrl,
+                    downloadUrl: item.download_url || urls.downloadUrl
+                  };
+                });
               githubPdfsBySubject[sub.id] = pdfFiles;
               totalFound += pdfFiles.length;
             }
-          } catch (err) {
-            anyError = true;
-          }
+          } catch (err) {}
         })
       );
 
-      if (anyError && totalFound === 0) {
-        statusEl.textContent = `Connected to ${cfg.owner}/${cfg.repo} (Ensure repo is public & folders exist).`;
+      if (rateLimited && totalFound === 0) {
+        statusEl.textContent = `GitHub API rate limit on shared Wi-Fi. Open on GitHub Pages or add a token in Repo Settings.`;
       } else {
         statusEl.textContent = `Connected to ${cfg.owner}/${cfg.repo} • ${totalFound} PDF${totalFound === 1 ? '' : 's'} synced`;
       }
@@ -864,7 +1200,7 @@
                   <div class="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
-                      onclick='openRemotePdf(${JSON.stringify(file.name)}, ${JSON.stringify(file.downloadUrl)}, ${JSON.stringify(sub.label)})'
+                      onclick='openRemotePdf(${JSON.stringify(file.name)}, ${JSON.stringify(file.rawUrl || file.downloadUrl)}, ${JSON.stringify(file.downloadUrl)}, ${JSON.stringify(sub.label)})'
                       class="px-3 py-1.5 rounded-full text-xs font-medium border border-gray-300 text-gray-800 hover:bg-gray-100 transition"
                     >
                       Open
@@ -960,7 +1296,7 @@
                       accept="application/pdf,.pdf"
                       multiple
                       class="hidden"
-                      onchange="handleLocalPdfUpload(event, '${sub.id}')"
+                      onchange="handlePdfButtonSelect(event, '${sub.id}')"
                     />
                   </label>
                 </div>
@@ -971,19 +1307,20 @@
       }).join('');
     }
 
-    function openRemotePdf(fileName, downloadUrl, subjectLabel) {
+    function openRemotePdf(fileName, rawUrl, downloadUrl, subjectLabel) {
       if (activeBlobUrl) {
         URL.revokeObjectURL(activeBlobUrl);
         activeBlobUrl = null;
       }
 
-      // Use Google Docs viewer fallback for cross-origin raw GitHub PDF rendering inside iframe
-      const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(downloadUrl)}&embedded=true`;
+      // Google Docs viewer requires a publicly reachable absolute URL (raw.githubusercontent.com)
+      const viewerSource = rawUrl || downloadUrl;
+      const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(viewerSource)}&embedded=true`;
 
       document.getElementById('pdf-modal-title').textContent = fileName;
       document.getElementById('pdf-modal-subtitle').textContent = `${subjectLabel} • GitHub Repository PDF`;
       const dlBtn = document.getElementById('pdf-modal-download');
-      dlBtn.href = downloadUrl;
+      dlBtn.href = downloadUrl || viewerSource;
       dlBtn.setAttribute('download', fileName);
 
       document.getElementById('pdf-modal-frame').src = viewerUrl;
